@@ -52,9 +52,8 @@ function angleDelta(from: number, to: number) {
 
 type Props = {
   /*
-    #A050FF é a única cor da paleta que passa de 3:1 nos DOIS fundos do site
-    (3,66 sobre o osso, 4,71 sobre o preto). O cursor atravessa seção clara e
-    escura sem trocar de cor, então tem que ser uma só que sirva pras duas.
+    Osso com contorno preto, como o cursor do sistema: o site tem fundo claro,
+    escuro e quatro cores, e nenhuma cor sozinha contrasta com todos.
   */
   fillColor?: string
   strokeColor?: string
@@ -66,12 +65,12 @@ type Props = {
 }
 
 export default function SpinCursor({
-  fillColor = '#A050FF',
-  strokeColor = 'rgba(0,0,0,0.25)',
+  fillColor = '#F4F1EA',
+  strokeColor = '#0D0D0D',
   cursorSize = 34,
   enableStretch = true,
   enableGlow = false,
-  glowColor = '#A050FF',
+  glowColor = '#22C36B',
   glowIntensity = 50,
 }: Props) {
   const hostRef = useRef<HTMLDivElement>(null)
@@ -314,14 +313,14 @@ export default function SpinCursor({
             height: ARROW_H,
             borderRadius: '50%',
             /*
-              O anel NÃO é roxo, e isso não é descuido. Todo clicável do site
-              fica com fundo plasma no hover — anel roxo em cima de fundo roxo
+              O anel NÃO é colorido, e isso não é descuido. Todo clicável do site
+              fica com fundo verde no hover — anel verde em cima de fundo verde
               é anel invisível, justo no momento em que ele existe pra ser
               visto.
 
               Duas cores resolvem, e é o mesmo truque do cursor do sistema
               operacional: traço escuro com auréola clara em volta. Um dos
-              dois sempre contrasta, seja o fundo o osso, o preto ou o roxo.
+              dois sempre contrasta, seja o fundo claro, escuro ou colorido.
             */
             border: '1.5px solid rgba(13, 13, 13, 0.85)',
             boxShadow: '0 0 0 0.8px rgba(244, 241, 234, 0.9)',
@@ -341,7 +340,7 @@ export default function SpinCursor({
             d={ARROW}
             fill={fillColor}
             stroke={strokeColor}
-            strokeWidth={0.6}
+            strokeWidth={1.5}
             strokeLinejoin="round"
           />
         </svg>

@@ -39,6 +39,10 @@ export const TECH = {
   Linux: { mono: 'LNX' },
   WebView2: { mono: 'WV2' },
   'Cloudflare Pages': { mono: 'CF' },
+  'Cloudflare D1': { mono: 'D1' },
+  Docker: { mono: 'DK' },
+  Remotion: { mono: 'RM' },
+  'Claude Code': { mono: 'CC' },
 } as const satisfies Record<string, { icon?: string; mono?: string }>
 
 export type TechName = keyof typeof TECH

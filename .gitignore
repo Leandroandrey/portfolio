@@ -23,3 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 .originkit/
+
+# Folhas originais das artes, pesadas demais pro repositório
+scripts/*.jpg
+scripts/*.png

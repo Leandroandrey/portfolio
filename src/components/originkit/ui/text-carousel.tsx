@@ -91,7 +91,7 @@ export default function TextCarousel({
   font,
   color = '#0d0d0d',
   affixColor = 'inherit',
-  badgeBackground = '#A050FF',
+  badgeBackground = '#22C36B',
   badgePaddingX = 12,
   badgePaddingY = 4,
   badgeRadius = 999,
@@ -179,10 +179,10 @@ export default function TextCarousel({
       gsap.killTweensOf(letras)
       gsap.to(letras, {
         yPercent: -120,
-        opacity: 0,
-        duration,
-        ease,
-        stagger: { each: stagger, from: mapStaggerFrom(staggerFrom) },
+        // Sair é mais curto que entrar: é o tempo em que o badge esvazia.
+        duration: duration / 2,
+        ease: 'power1.in',
+        stagger: { each: stagger / 2, from: mapStaggerFrom(staggerFrom) },
         // O índice só muda quando a última letra terminou de sair: assim a
         // entrada nunca começa por cima da saída.
         onComplete: () => setIndice((i) => (i + 1) % lista.length),
@@ -216,10 +216,9 @@ export default function TextCarousel({
 
     gsap.fromTo(
       letras,
-      { yPercent: 100, opacity: 0 },
+      { yPercent: 100 },
       {
         yPercent: 0,
-        opacity: 1,
         duration,
         ease,
         stagger: { each: stagger, from: mapStaggerFrom(staggerFrom) },

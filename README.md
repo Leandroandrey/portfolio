@@ -1,7 +1,9 @@
 # Portfólio — Leandro Gaspar
 
-Landing page pessoal. Bilíngue (PT/EN), com tela de entrada, linha do tempo,
-carrossel de projetos e cursor personalizado.
+Landing page pessoal, bilíngue (PT/EN), contada como um jogo em pixel art. A
+primeira tela é um saguão com uma máquina de autoatendimento, o mesmo tipo de
+equipamento que eu montava antes de escrever software. Ao tocar em "Começar",
+o personagem anda até ela e abre a trajetória. Dá pra segurar ele e jogar.
 
 ## Rodar
 
@@ -13,7 +15,7 @@ npm run build    # gera dist/
 
 ## Stack
 
-React 19 · TypeScript · Vite · Tailwind CSS v4 · GSAP · Framer Motion
+React 19 · TypeScript · Vite · Tailwind CSS v4 · GSAP
 
 ## Algumas decisões
 
@@ -32,13 +34,10 @@ escuro pra cada logo veio de cálculo de contraste WCAG contra os dois fundos
 possíveis, não de olho. O Angular é quase preto e sumiria no escuro; o React
 é ciano claro e sumiria no claro.
 
-**Componentes do [OriginKit](https://www.originkit.dev) adaptados.** Galáxia
-da entrada, coverflow dos projetos, cursor e texto rotativo. Nenhum entrou
-como veio: os originais são demos de frame do Framer, e cada um precisou
-virar componente de página — o carrossel teve que trocar imagem por conteúdo
-sem o texto requebrar linha a cada quadro, e o cursor teve que ganhar portas
-pra celular e pra `prefers-reduced-motion`.
+**Componentes do [OriginKit](https://www.originkit.dev) adaptados.** Cursor e
+texto rotativo. O cursor teve que ganhar portas pra celular e pra
+`prefers-reduced-motion`.
 
 **Movimento é opcional.** Tudo que se mexe respeita
-`prefers-reduced-motion: reduce` — a tela de entrada some, o cursor
-personalizado nem monta, e o texto rotativo congela.
+`prefers-reduced-motion: reduce` — a máquina já aparece ligada, o
+cursor personalizado nem monta, e o texto rotativo congela.

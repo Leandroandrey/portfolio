@@ -23,8 +23,8 @@ const TAMANHO = {
   lg: {
     caixa: 'w-8 h-8 md:w-11 md:h-11',
     svg: 'w-4 h-4 md:w-6 md:h-6',
-    sigla: 'text-[0.5rem] md:text-[0.65rem]',
-    siglaLonga: 'text-[0.42rem] md:text-[0.55rem]',
+    sigla: 'text-[0.85rem] md:text-[1.1rem]',
+    siglaLonga: 'text-[0.7rem] md:text-[0.95rem]',
   },
 } as const
 

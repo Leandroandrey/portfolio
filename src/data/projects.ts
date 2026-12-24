@@ -11,6 +11,7 @@ import type { TechName } from './tech'
 */
 export type ProjectId =
   | 'mac-monstro'
+  | 'portal-monitoramento'
   | 'autoatendimento-novo'
   | 'monitoramento'
   | 'admin-multiplataforma'
@@ -18,6 +19,7 @@ export type ProjectId =
   | 'cofre'
   | 'autoatendimento-legado'
   | 'equipamento'
+  | 'videos'
 
 export type Project = {
   id: ProjectId
@@ -29,7 +31,11 @@ export const PROJECTS: Project[] = [
   {
     id: 'mac-monstro',
     url: 'https://macmonstro.pages.dev',
-    techs: ['React 19', 'TypeScript', 'Zustand', 'Vite', 'Cloudflare Pages'],
+    techs: ['React 19', 'TypeScript', 'Zustand', 'Cloudflare Pages', 'Cloudflare D1'],
+  },
+  {
+    id: 'portal-monitoramento',
+    techs: ['Angular', 'ASP.NET Core', 'PostgreSQL', 'Docker'],
   },
   {
     id: 'autoatendimento-novo',
@@ -58,5 +64,9 @@ export const PROJECTS: Project[] = [
   {
     id: 'equipamento',
     techs: ['WebView2'],
+  },
+  {
+    id: 'videos',
+    techs: ['Remotion', 'React 19', 'TypeScript'],
   },
 ]

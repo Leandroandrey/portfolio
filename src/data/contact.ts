@@ -29,12 +29,14 @@ export const STACK: TechName[] = [
   '.NET MAUI',
   'SQL Server',
   'PostgreSQL',
+  'Docker',
   'XState',
   'Zustand',
   'Playwright',
   'Vitest',
   'SignalR',
   'Vite',
+  'Claude Code',
 ]
 
 /*
@@ -44,12 +46,3 @@ export const STACK: TechName[] = [
   "full stack DEVELOPER" em inglês. Essa palavra sim está no dicionário.
 */
 export const ROLES = ['FULL STACK', 'ANGULAR', 'REACT', '.NET'] as const
-
-// Letreiro rolando entre a timeline e a stack. Nome próprio não se traduz,
-// por isso fica aqui e não no dicionário.
-export const MARQUEE = [
-  'PERTO S.A.',
-  'MAC MONSTRO',
-  'PROMETEON',
-  'PIRELLI',
-] as const

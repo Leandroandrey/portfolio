@@ -1,64 +1,85 @@
-import { useState } from 'react'
-import { gsap, useGSAP, ScrollSmoother } from './lib/gsap'
-import Boot from './components/Boot'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { semMovimento } from './lib/gsap'
+import { abertura, CENAS, cenaDoEndereco, NavegacaoContext, type Cena } from './lib/cenas'
 import SpinCursor from './components/originkit/ui/spin-cursor'
 import LangToggle from './components/LangToggle'
-import Marquee from './components/Marquee'
-import { MARQUEE } from './data/contact'
-import Hero from './sections/Hero'
-import Timeline from './sections/Timeline'
-import Stack from './sections/Stack'
-import Projects from './sections/Projects'
-import Contact from './sections/Contact'
+import Inicio from './sections/Inicio'
+import Trajetoria from './sections/Trajetoria'
+import Projetos from './sections/Projetos'
+import Tecnologias from './sections/Tecnologias'
+import Contato from './sections/Contato'
 
+const TELAS: Record<Cena, () => React.JSX.Element> = {
+  inicio: Inicio,
+  trajetoria: Trajetoria,
+  projetos: Projetos,
+  stack: Tecnologias,
+  contato: Contato,
+}
+
+/*
+  O site é uma tela por vez, sem rolagem entre seções. Saindo do menu,
+  a tela da máquina cresce até virar a página. Entre as outras, uma empurra a
+  seguinte (veja ::view-transition no index.css).
+
+  O endereço muda junto (#projetos), então o botão voltar do celular funciona
+  e dá pra mandar o link de uma tela específica.
+*/
 export default function App() {
-  // Vira true quando a tela de boot começa a subir — é o gatilho do hero.
-  const [booted, setBooted] = useState(false)
+  const [cena, setCena] = useState<Cena>(cenaDoEndereco)
+  const atual = useRef(cena)
+  const ocupado = useRef(false)
 
-  useGSAP(() => {
-    const mm = gsap.matchMedia()
+  const trocar = useCallback(async function trocar(nova: Cena, gravar: boolean): Promise<void> {
+    if (ocupado.current || nova === atual.current) return
+    ocupado.current = true
+    abertura.feita = true
 
-    /*
-      Rolagem com inércia. Só no desktop: em celular o navegador já tem a
-      inércia dele e o smoother briga com ela, além de pesar em aparelho fraco.
-    */
-    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
-      const smoother = ScrollSmoother.create({
-        wrapper: '#smooth-wrapper',
-        content: '#smooth-content',
-        smooth: 1.2,
-        effects: true,
-      })
+    const avanca = CENAS.indexOf(nova) > CENAS.indexOf(atual.current)
+    const mostrar = () => {
+      atual.current = nova
+      if (gravar) {
+        const url = nova === 'inicio' ? window.location.pathname : `#${nova}`
+        window.history.pushState(null, '', url)
+      }
+      flushSync(() => setCena(nova))
+      window.scrollTo(0, 0)
+      // Quem usa leitor de tela precisa saber que o conteúdo mudou.
+      document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true })
+    }
 
-      return () => smoother.kill()
-    })
+    // Navegador sem suporte só troca a tela, sem efeito.
+    if (!document.startViewTransition || semMovimento()) {
+      mostrar()
+    } else {
+      const peloMenu = nova === 'inicio' || atual.current === 'inicio'
+      document.documentElement.dataset.direcao = peloMenu ? (avanca ? 'mergulha' : 'emerge') : avanca ? 'avanca' : 'volta'
+      // finished rejeita se a aba for escondida no meio. A tela já trocou.
+      await document.startViewTransition(mostrar).finished.catch(() => {})
+    }
 
-    return () => mm.revert()
-  })
+    ocupado.current = false
+    // Voltar apertado no meio da troca: o endereço já mudou, a tela alcança.
+    if (cenaDoEndereco() !== atual.current) void trocar(cenaDoEndereco(), false)
+  }, [])
+
+  useEffect(() => {
+    const aoVoltar = () => void trocar(cenaDoEndereco(), false)
+    window.addEventListener('popstate', aoVoltar)
+    return () => window.removeEventListener('popstate', aoVoltar)
+  }, [trocar])
+
+  const irPara = useCallback((c: Cena) => void trocar(c, true), [trocar])
+  const Tela = TELAS[cena]
 
   return (
-    <>
-      {/* position:fixed precisa ficar FORA do #smooth-wrapper, senão o
-          smoother arrasta junto com o conteúdo. */}
-      <Boot onDone={() => setBooted(true)} />
+    <NavegacaoContext.Provider value={irPara}>
       <LangToggle />
-      {/* Também fora do wrapper, e pelo mesmo motivo: é position:fixed.
-          Dentro dele, o smoother arrastaria o cursor junto com a página e
-          ele ficaria pra trás do ponteiro de verdade a cada rolagem. */}
       <SpinCursor />
-
-      <div id="smooth-wrapper">
-        <div id="smooth-content">
-          <main className="font-display">
-            <Hero booted={booted} />
-            <Timeline />
-            <Marquee items={MARQUEE} />
-            <Stack />
-            <Projects />
-            <Contact />
-          </main>
-        </div>
-      </div>
-    </>
+      <main data-cena={cena} className="font-display">
+        <Tela key={cena} />
+      </main>
+    </NavegacaoContext.Provider>
   )
 }
