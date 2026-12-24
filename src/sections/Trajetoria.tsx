@@ -12,7 +12,7 @@ import escritorio from '../img/cenarios/escritorio.png'
 import terraco from '../img/cenarios/terraco.png'
 
 const CENARIOS = [fabrica, suporte, oficina, escritorio, terraco]
-const POSES: PoseCorpo[] = ['convida', 'parado', 'bracos', 'parado', 'bracos']
+const POSES: PoseCorpo[] = ['ferramenta', 'parado', 'comemora', 'notebook', 'bracos']
 
 /**
  * A carreira como fase de jogo. Rolar faz o personagem andar: ele fica no

@@ -59,7 +59,6 @@ export type Copy = {
     email: string
     receipt: string
     thanks: string
-    photoAlt: string
   }
   toggle: { label: string }
 }
@@ -206,7 +205,6 @@ export const dict: Record<Lang, Copy> = {
       email: 'E-mail',
       receipt: 'COMPROVANTE DE CONTATO',
       thanks: 'Obrigado pela visita.',
-      photoAlt: 'Retrato de Leandro Gaspar em pixel art.',
     },
     toggle: { label: 'Mudar idioma para inglês' },
   },
@@ -352,7 +350,6 @@ export const dict: Record<Lang, Copy> = {
       email: 'Email',
       receipt: 'CONTACT RECEIPT',
       thanks: 'Thanks for stopping by.',
-      photoAlt: 'Pixel art portrait of Leandro Gaspar.',
     },
     toggle: { label: 'Switch language to Portuguese' },
   },

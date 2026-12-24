@@ -18,12 +18,12 @@ type Estado = 'chegando' | 'espera' | 'andando' | 'apertando' | 'menu'
 
 /* O que ele faz parado ao lado da máquina. `balao` é índice em machine.bubbles. */
 const DESCANSO: { pose: PoseCorpo; balao: number | null; ms: number }[] = [
-  { pose: 'parado', balao: null, ms: 4200 },
-  { pose: 'bracos', balao: null, ms: 3000 },
-  { pose: 'parado', balao: 1, ms: 1900 },
-  { pose: 'bracos', balao: 2, ms: 2200 },
   { pose: 'parado', balao: null, ms: 3600 },
-  { pose: 'convida', balao: 3, ms: 2400 },
+  { pose: 'notebook', balao: null, ms: 2600 },
+  { pose: 'ferramenta', balao: 1, ms: 2000 },
+  { pose: 'comemora', balao: 2, ms: 2000 },
+  { pose: 'bracos', balao: null, ms: 3600 },
+  { pose: 'jogando', balao: 3, ms: 2800 },
 ]
 
 function falaDaAcao(acao: Acao, falas: Copy['machine']['toss']) {

@@ -4,7 +4,7 @@ import Tela from '../components/Tela'
 import { useT } from '../i18n/useT'
 import rua from '../img/cenarios/rua.png'
 import { CONTACT } from '../data/contact'
-import Retrato from '../components/Retrato'
+import Corpo from '../components/Corpo'
 
 /**
  * O fim do site é o fim de toda operação numa máquina dessas: o comprovante
@@ -31,10 +31,10 @@ export default function Contato() {
   ]
 
   return (
-    <Tela cena="contato" titulo={t.contact.title} className="bg-verde relative" placa>
+    <Tela cena="contato" titulo={t.contact.title} className="bg-verde relative overflow-clip" placa>
       <div
         aria-hidden="true"
-        className="cenario absolute inset-0 -z-10"
+        className="cenario absolute inset-0 max-lg:-bottom-[150px] -z-10"
         style={{ backgroundImage: `url(${rua})` }}
       />
       <div
@@ -76,7 +76,7 @@ export default function Contato() {
         </div>
 
         <div className="self-end justify-self-center lg:justify-self-start flex flex-col sm:flex-row sm:items-center gap-x-8">
-          <Retrato humor="jogando" className="self-center w-[min(62vw,44vh)] shrink-0" />
+          <Corpo andando={false} pose="jogando" className="h-[48svh] lg:h-[52svh] mb-[11svh] lg:mb-[13svh] shrink-0" />
         </div>
       </div>
     </Tela>

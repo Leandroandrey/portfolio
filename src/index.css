@@ -57,28 +57,6 @@ body {
   }
 }
 
-/* Balanços do retrato. steps() mantém o movimento de jogo antigo. */
-@media (prefers-reduced-motion: no-preference) {
-  .retrato-respira { animation: retrato-sobe 1.6s steps(2) infinite alternate; }
-  .retrato-digita { animation: retrato-sobe 0.32s steps(2) infinite alternate; }
-  .retrato-ri { animation: retrato-pula 0.36s steps(3) infinite alternate; }
-  .retrato-treme { animation: retrato-treme 0.16s steps(2) infinite alternate; }
-}
-
-/* Sempre pra baixo: assim o corte do busto nunca aparece solto. */
-@keyframes retrato-sobe {
-  from { transform: translateY(1.5%); }
-}
-
-@keyframes retrato-pula {
-  from { transform: translateY(5%); }
-}
-
-@keyframes retrato-treme {
-  from { transform: translate(-1.5%, 1%); }
-  to { transform: translate(1.5%, 1%); }
-}
-
 @keyframes balao {
   from {
     transform: scale(0) translateY(12px);

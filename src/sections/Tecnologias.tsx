@@ -1,5 +1,5 @@
 import Tela from '../components/Tela'
-import Retrato from '../components/Retrato'
+import Corpo from '../components/Corpo'
 import TechIcon from '../components/TechIcon'
 import { STACK } from '../data/contact'
 import { useT } from '../i18n/useT'
@@ -22,9 +22,9 @@ export default function Tecnologias() {
         {/* O 18º espaço fecha a grade. */}
         <li
           aria-hidden="true"
-          className="flex items-end justify-center overflow-hidden aspect-[1/0.92] md:aspect-[1.55/1] border-[3px] border-ink rounded-xl bg-verde"
+          className="relative overflow-hidden aspect-[1/0.92] md:aspect-[1.55/1] border-[3px] border-ink rounded-xl bg-verde"
         >
-          <Retrato humor="cavaleiroTeclado" className="w-[88%] md:w-[62%]" />
+          <Corpo andando={false} pose="notebook" className="absolute left-[46%] -translate-x-1/2 top-[2%] h-[215%]" />
         </li>
       </ul>
     </Tela>

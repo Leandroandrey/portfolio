@@ -5,7 +5,7 @@
 
   - capas (4x3) e cenários (2x3): cada bloco vai pra cor mais próxima da
     paleta do site, o que tira o ruído do JPEG e deixa os arquivos leves
-  - personagem e acoes (4x2 cada, fundo azul): vira src/img/corpo.webp com transparência
+  - passo, poses e acoes (4x2 cada, fundo azul): vira src/img/corpo.webp com transparência
   - máquina (3x2, fundo azul): vira src/img/maquina.webp, um estágio por célula
 */
 import sharp from 'sharp'
@@ -81,32 +81,41 @@ await recortar('scripts/folha-saguao.jpg', {
 await semFundo('scripts/folha-totem.jpg', 'src/img/totem.webp', { left: 144, top: 144, width: 1439, height: 2046 })
 
 /*
-  O personagem de corpo inteiro. São duas folhas: andar e posar, e ser
+  O personagem de corpo inteiro. São três folhas: o passo, as poses e ser
   carregado, cair e levantar. Todas as células saem na mesma escala e com o
   mesmo ponto de apoio, senão ele pula ao trocar de quadro: quem está de pé ou
   no chão se apoia nos pés, quem está pendurado se apoia na cabeça.
   [coluna, linha, escala, centro x, apoio y na folha, apoio y na célula]
 */
 const CELULA = { largura: 680, altura: 765 }
+const ORIGEM = [672, 756]
 const [CHAO, CABECA] = [736, 54]
 const FOLHAS = [
   {
-    arquivo: 'scripts/folha-personagem.jpg',
-    celula: [680, 765],
+    arquivo: 'scripts/folha-passo.jpg',
+    // Os quatro que fecham uma passada: apoia, solta, cruza e avança.
     quadros: [
-      [0, 0, 1.035, 344, 720, CHAO],
-      [1, 0, 1.035, 346, 720, CHAO],
-      [2, 0, 1.035, 344, 720, CHAO],
-      [3, 0, 1.035, 346, 720, CHAO],
-      [0, 1, 1, 340, 736, CHAO],
-      [1, 1, 1, 333, 736, CHAO],
-      [2, 1, 1, 322, 736, CHAO],
-      [3, 1, 1, 333, 736, CHAO],
+      [0, 0, 1.045, 341, 710, CHAO],
+      [1, 0, 1.045, 341, 710, CHAO],
+      [3, 1, 1.045, 341, 713, CHAO],
+      [2, 0, 1.045, 341, 708, CHAO],
+    ],
+  },
+  {
+    arquivo: 'scripts/folha-poses.jpg',
+    quadros: [
+      [0, 0, 1.012, 336, 728, CHAO],
+      [1, 0, 1.012, 330, 728, CHAO],
+      [2, 0, 1.012, 318, 726, CHAO],
+      [3, 0, 1.012, 329, 728, CHAO],
+      [0, 1, 1.012, 333, 728, CHAO],
+      [1, 1, 1.012, 339, 728, CHAO],
+      [2, 1, 1.012, 337, 730, CHAO],
+      [3, 1, 1.012, 322, 728, CHAO],
     ],
   },
   {
     arquivo: 'scripts/folha-acoes.jpg',
-    celula: [672, 756],
     quadros: [
       [0, 0, 1.018, 358, 66, CABECA],
       [1, 0, 1.018, 363, 120, CABECA],
@@ -120,12 +129,12 @@ const FOLHAS = [
   },
 ]
 const quadros = []
-for (const [f, { arquivo, celula, quadros: lista }] of FOLHAS.entries()) {
+for (const { arquivo, quadros: lista } of FOLHAS) {
   for (const [coluna, linha, escala, cx, apoio, destino] of lista) {
     // Um respiro na borda, pra não pegar pedaço da célula vizinha.
-    const [w, h] = [celula[0] - 100, celula[1] - 24]
+    const [w, h] = [ORIGEM[0] - 100, ORIGEM[1] - 24]
     const recorte = await sharp(arquivo)
-      .extract({ left: coluna * celula[0] + 50, top: linha * celula[1] + 12, width: w, height: h })
+      .extract({ left: coluna * ORIGEM[0] + 50, top: linha * ORIGEM[1] + 12, width: w, height: h })
       .resize(Math.round(w * escala))
       .toBuffer()
     // Cada quadro é montado sozinho, com sobra em volta, e cortado na célula.
@@ -146,15 +155,16 @@ for (const [f, { arquivo, celula, quadros: lista }] of FOLHAS.entries()) {
       input: await sharp(solto)
         .extract({ left: 300, top: 300, width: CELULA.largura, height: CELULA.altura })
         .toBuffer(),
-      left: coluna * CELULA.largura,
-      top: (f * 2 + linha) * CELULA.altura,
+      // Na folha final entram em ordem, quatro por linha.
+      left: (quadros.length % 4) * CELULA.largura,
+      top: Math.floor(quadros.length / 4) * CELULA.altura,
     })
   }
 }
 const personagem = await sharp({
   create: {
     width: CELULA.largura * 4,
-    height: CELULA.altura * 4,
+    height: CELULA.altura * 5,
     channels: 3,
     background: '#0000ff',
   },

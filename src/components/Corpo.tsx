@@ -1,20 +1,24 @@
 import { useEffect, useState } from 'react'
 import folha from '../img/corpo.webp'
 
-/* Quadros da folha 4x4: a primeira linha é o passo, as outras são poses. */
+/* Quadros da folha 4x5: a primeira linha é o passo, as outras são poses. */
 const POSE = {
   parado: 4,
   convida: 5,
   aperta: 6,
   bracos: 7,
-  pendurado: 8,
-  chutaEsquerda: 9,
-  chutaDireita: 10,
-  caindo: 11,
-  aterrissa: 12,
-  tonto: 13,
-  levanta: 14,
-  limpa: 15,
+  ferramenta: 8,
+  notebook: 9,
+  jogando: 10,
+  comemora: 11,
+  pendurado: 12,
+  chutaEsquerda: 13,
+  chutaDireita: 14,
+  caindo: 15,
+  aterrissa: 16,
+  tonto: 17,
+  levanta: 18,
+  limpa: 19,
 } as const
 export type PoseCorpo = keyof typeof POSE
 
@@ -45,8 +49,8 @@ export default function Corpo({
       className={`aspect-[8/9] bg-no-repeat ${className}`}
       style={{
         backgroundImage: `url(${folha})`,
-        backgroundSize: '400% 400%',
-        backgroundPosition: `${((n % 4) / 3) * 100}% ${(Math.floor(n / 4) / 3) * 100}%`,
+        backgroundSize: '400% 500%',
+        backgroundPosition: `${((n % 4) / 3) * 100}% ${Math.floor(n / 4) * 25}%`,
         transform: paraTras ? 'scaleX(-1)' : undefined,
       }}
     />
