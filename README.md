@@ -1,5 +1,9 @@
 # Portfólio — Leandro Gaspar
 
+**[Abrir o site](https://portfolio.leandro-andrey81.workers.dev)**
+
+![Tela inicial do portfólio](public/og.png)
+
 Landing page pessoal em três idiomas (PT/EN/ES), contada como um jogo em pixel art. A
 primeira tela é um saguão com uma máquina de autoatendimento, o mesmo tipo de
 equipamento que eu montava antes de escrever software. Ao tocar em "Começar",
