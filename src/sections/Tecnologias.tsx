@@ -47,8 +47,10 @@ export default function Tecnologias() {
   return (
     <Tela cena="stack" titulo={t.stack.title} className="bg-paper">
       <div className="flex-1 flex flex-col lg:grid lg:grid-cols-[minmax(14rem,0.36fr)_1fr] gap-4 lg:gap-6 px-5 md:px-12 pt-5 lg:pt-2">
-        {/* No celular ele acompanha a rolagem, senão a fala sai da vista. */}
-        <div className="entra max-lg:sticky top-2 z-20 lg:relative overflow-hidden h-40 shrink-0 lg:h-auto border-[3px] border-ink rounded-xl bg-verde">
+        {/* No celular ele para logo abaixo do Menu, senão a fala sai da vista. O
+            papel em volta esconde os itens que passam por baixo. */}
+        <div className="painel max-lg:sticky top-2 max-md:top-[4.5rem] z-20 max-lg:bg-paper max-lg:-mx-5 max-lg:px-5 lg:contents">
+        <div className="entra relative overflow-hidden h-36 md:h-40 shrink-0 lg:h-auto border-[3px] border-ink rounded-xl bg-verde">
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-no-repeat [background-size:auto_190%] lg:[background-size:auto_100%] [background-position:6%_72%] lg:[background-position:4%_bottom]"
@@ -65,6 +67,7 @@ export default function Tecnologias() {
             pose="notebook"
             className="absolute -left-[4.5rem] top-2 h-[19rem] lg:top-auto lg:left-1/2 lg:-translate-x-1/2 lg:bottom-[9%] lg:h-[min(72%,34rem)]"
           />
+        </div>
         </div>
 
         <div className="grid lg:grid-cols-8 content-between gap-x-2 gap-y-3 lg:gap-y-1.5 lg:gap-x-2.5">

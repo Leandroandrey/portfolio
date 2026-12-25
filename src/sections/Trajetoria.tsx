@@ -78,13 +78,16 @@ export default function Trajetoria() {
     })
   }
 
+  const avancar = () => (ultima ? irPara('projetos') : andarAte(fase + 1))
+
   return (
     <Tela
       cena="trajetoria"
       titulo={t.timeline.title}
       className="bg-verde relative"
       placa
-      avancar={() => (ultima ? irPara('projetos') : andarAte(fase + 1))}
+      avancar={avancar}
+      rodapeNoCelular={false}
       voltar={() => (fase === 0 ? irPara('inicio') : andarAte(fase - 1))}
       rotuloAvancar={ultima ? undefined : t.timeline.next}
     >
@@ -117,18 +120,19 @@ export default function Trajetoria() {
         </div>
 
         {/* 16svh é a altura do chão desenhado nos cenários. */}
-        <div className="absolute bottom-[19svh] md:bottom-[16svh] left-[2vw] md:left-[44vw] flex items-end gap-1 md:gap-3">
+        <div className="dupla absolute bottom-[5.4rem] md:bottom-[16svh] md:left-[44vw] flex items-end md:gap-3">
           <Corpo
             andando={andando}
             paraTras={paraTras}
             pose={POSES[fase]}
-            className="h-[26svh] md:h-[42svh] -mb-[1svh] md:-mb-[1.6svh]"
+            className="h-[1em] md:h-[42svh] -mb-[0.03em] md:-mb-[1.6svh]"
           />
-          <MaquinaMini nivel={fase + 1} className="w-[25svh] md:w-[40svh] -ml-[11svh] md:-ml-[18svh] -mb-[1.6svh] md:-mb-[2.6svh]" />
+          <MaquinaMini nivel={fase + 1} className="w-[0.95em] md:w-[40svh] -ml-[0.41em] md:-ml-[18svh] -mb-[0.05em] md:-mb-[2.6svh]" />
         </div>
 
         {/* Barra de experiência que também é o seletor de fase. */}
-        <ol className="relative grid grid-cols-5 mx-5 md:ml-12 md:mr-0 md:w-[min(40rem,60vw)] mt-auto md:-mb-[4.6rem] border-[3px] border-paper rounded-lg overflow-hidden bg-ink text-paper">
+        <div className="relative mt-auto flex gap-2 px-5 pb-4 md:contents">
+        <ol className="relative grid grid-cols-5 max-md:flex-1 md:ml-12 md:w-[min(40rem,60vw)] md:mt-auto md:-mb-[4.6rem] border-[3px] border-paper rounded-lg overflow-hidden bg-ink text-paper">
           {fases.map((f, i) => (
             <li key={f.year} className="border-r-[3px] border-paper last:border-r-0">
               <button
@@ -143,6 +147,15 @@ export default function Trajetoria() {
             </li>
           ))}
         </ol>
+        <button
+          type="button"
+          aria-label={ultima ? t.projects.title : t.timeline.next}
+          onClick={avancar}
+          className="md:hidden w-16 font-bold text-2xl border-[3px] border-paper bg-verde text-ink rounded-lg cursor-pointer active:bg-paper"
+        >
+          &#8594;
+        </button>
+        </div>
       </div>
     </Tela>
   )

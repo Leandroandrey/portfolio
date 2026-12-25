@@ -48,7 +48,7 @@ export type Copy = {
     next: string
     items: Record<ProjectId, { name: string; tag: string; body: string }>
   }
-  nav: { menu: string }
+  nav: { menu: string; more: string }
   machine: {
     hello: string
     intro: string[]
@@ -188,7 +188,7 @@ export const dict: Record<Lang, Copy> = {
         },
       },
     },
-    nav: { menu: 'Menu' },
+    nav: { menu: 'Menu', more: 'Ver mais embaixo' },
     machine: {
       hello: 'E aí!',
       intro: ['Eu sou o Leandro.', 'Por onde a gente começa?'],
@@ -345,7 +345,7 @@ export const dict: Record<Lang, Copy> = {
         },
       },
     },
-    nav: { menu: 'Menu' },
+    nav: { menu: 'Menu', more: 'See more below' },
     machine: {
       hello: 'Hey!',
       intro: ["I'm Leandro.", 'Where do we start?'],
@@ -502,7 +502,7 @@ export const dict: Record<Lang, Copy> = {
         },
       },
     },
-    nav: { menu: 'Menú' },
+    nav: { menu: 'Menú', more: 'Ver más abajo' },
     machine: {
       hello: '¡Buenas!',
       intro: ['Soy Leandro.', '¿Por dónde empezamos?'],

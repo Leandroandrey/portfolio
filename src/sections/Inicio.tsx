@@ -34,7 +34,7 @@ export default function Inicio() {
   return (
     <section
       ref={root}
-      className="inicio relative isolate min-h-svh lg:min-h-[max(100svh,40rem)] flex flex-col lg:flex-row lg:items-center bg-verde px-6 md:px-12 pt-16 pb-[var(--piso)] overflow-hidden"
+      className="inicio relative isolate min-h-dvh lg:min-h-[max(100svh,40rem)] flex flex-col lg:flex-row lg:items-center bg-verde px-6 md:px-12 pt-16 pb-[var(--piso)] overflow-hidden"
     >
       <div
         aria-hidden="true"

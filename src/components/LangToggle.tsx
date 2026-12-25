@@ -10,9 +10,8 @@ export default function LangToggle() {
     <div
       role="group"
       aria-label={t.toggle.label}
-      /* No celular ele rola junto com a página: fixo, cobria o texto. */
       style={{ viewTransitionName: 'idioma' }}
-      className="absolute md:fixed top-5 right-5 z-50 flex font-mono text-xs border-2 border-ink bg-paper rounded-full overflow-hidden"
+      className="fixed top-5 right-5 z-50 flex font-mono text-xs border-2 border-ink bg-paper rounded-full overflow-hidden"
     >
       {LANGS.map((l) => (
         <button

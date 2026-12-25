@@ -27,7 +27,7 @@ export default function Contato() {
         style={{ '--cena-quarto': `url(${quarto})` } as React.CSSProperties}
       />
       <div
-        className="flex-1 grid gap-y-8 px-5 md:px-12 pt-4"
+        className="flex-1 grid max-md:content-start gap-y-8 px-5 md:px-12 pt-4"
       >
         <p className="entra self-start justify-self-start bg-paper border-4 border-ink rounded-xl px-4 py-2.5 text-base md:text-xl max-w-xl">{t.contact.lead}</p>
 
@@ -53,7 +53,7 @@ export default function Contato() {
           ))}
         </ul>
 
-        <div className="self-end justify-self-center lg:justify-self-start flex flex-col sm:flex-row sm:items-center gap-x-8">
+        <div className="jogador self-end justify-self-center lg:justify-self-start flex flex-col sm:flex-row sm:items-center gap-x-8">
           <Corpo andando={false} pose="jogando" className="h-[48svh] lg:h-[52svh] mb-[11svh] lg:mb-[13svh] shrink-0" />
         </div>
       </div>

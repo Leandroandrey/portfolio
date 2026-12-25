@@ -48,16 +48,18 @@ export default function Projetos() {
     >
       <div
         ref={root}
-        className="flex-1 grid lg:grid-cols-[1.15fr_1fr] items-center gap-x-8 gap-y-5 pt-5 lg:pt-0"
+        className="flex-1 max-md:flex max-md:flex-col md:grid lg:grid-cols-[1.15fr_1fr] items-center gap-x-8 gap-y-3 md:gap-y-5 pt-3 md:pt-5 lg:pt-0"
       >
-        <ul className="relative h-[16.5rem] md:h-[min(30rem,56svh)] [perspective:1100px]">
+        {/* No celular o cartucho ocupa o que sobra da tela, pra nada precisar rolar. */}
+        <div className="relative max-md:w-full max-md:flex-1 max-md:min-h-44 max-md:max-h-96">
+        <ul className="max-md:absolute max-md:inset-0 md:relative md:h-[min(30rem,56svh)] [perspective:1100px]">
           {PROJECTS.map((p, i) => {
             const d = i - atual
             const longe = Math.abs(d)
             return (
               <li
                 key={p.id}
-                className="absolute left-1/2 top-1/2 w-[11.5rem] md:w-[min(20rem,36svh)] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.2,0.9,0.25,1.1)] motion-reduce:transition-none"
+                className="absolute left-1/2 top-1/2 w-[clamp(7.8rem,(100dvh-30.5rem)*0.72,58vw)] md:w-[min(20rem,36svh)] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.2,0.9,0.25,1.1)] motion-reduce:transition-none"
                 style={{
                   zIndex: total - longe,
                   opacity: longe > 2 ? 0 : 1,
@@ -79,9 +81,16 @@ export default function Projetos() {
             )
           })}
         </ul>
+        <button type="button" aria-label={t.projects.prev} disabled={atual === 0} onClick={() => setAtual(atual - 1)} className={`${seta} md:hidden absolute z-20 left-5 top-1/2 -translate-y-1/2 bg-ink`}>
+          &#8592;
+        </button>
+        <button type="button" aria-label={t.projects.next} disabled={atual === total - 1} onClick={() => setAtual(atual + 1)} className={`${seta} md:hidden absolute z-20 right-5 top-1/2 -translate-y-1/2 bg-ink`}>
+          &#8594;
+        </button>
+        </div>
 
-        <div className="px-5 md:px-12 lg:pl-0">
-          <div className="flex items-center gap-3">
+        <div className="w-full px-5 md:px-12 lg:pl-0">
+          <div className="max-md:hidden flex items-center gap-3">
             <button type="button" aria-label={t.projects.prev} disabled={atual === 0} onClick={() => setAtual(atual - 1)} className={seta}>
               &#8592;
             </button>
@@ -93,11 +102,16 @@ export default function Projetos() {
             </p>
           </div>
 
-          <div key={projeto.id} aria-live="polite" className="ficha mt-4 md:mt-6 min-h-[17rem] md:min-h-[22rem]">
-            <p className="font-mono text-xs md:text-sm text-verde">{texto.tag}</p>
-            <h2 className="font-black text-3xl md:text-5xl tracking-tight leading-[0.98] mt-2">{texto.name}</h2>
-            <p className="text-base md:text-xl leading-snug mt-3 md:mt-4 max-w-xl">{texto.body}</p>
-            <ul className="flex flex-wrap gap-2 mt-4 md:mt-5">
+          <div key={projeto.id} aria-live="polite" className="ficha md:mt-6 min-h-[16rem] md:min-h-[22rem]">
+            <p className="flex justify-between font-mono text-xs md:text-sm text-verde">
+              {texto.tag}
+              <span className="md:hidden text-paper">
+                {atual + 1} / {total}
+              </span>
+            </p>
+            <h2 className="font-black text-2xl md:text-5xl tracking-tight leading-[0.98] mt-1.5 md:mt-2">{texto.name}</h2>
+            <p className="text-[0.95rem] md:text-xl leading-snug mt-2 md:mt-4 max-w-xl">{texto.body}</p>
+            <ul className="flex flex-wrap gap-1.5 md:gap-2 mt-3 md:mt-5">
               {projeto.techs.map((tech) => (
                 <li
                   key={tech}
@@ -114,7 +128,7 @@ export default function Projetos() {
                 href={projeto.url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-block mt-5 font-bold bg-verde text-ink rounded-lg px-5 py-3 hover:bg-paper"
+                className="inline-block mt-3 md:mt-5 font-bold bg-verde text-ink rounded-lg px-5 py-2.5 md:py-3 hover:bg-paper"
               >
                 {t.projects.cta} &#8599;
               </a>

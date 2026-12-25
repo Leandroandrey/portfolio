@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { gsap, useGSAP, semMovimento } from '../lib/gsap'
 import { CENAS, useIrPara, type Cena } from '../lib/cenas'
 import { useGesto } from '../lib/useGesto'
@@ -19,6 +19,7 @@ export default function Tela({
   voltar,
   rotuloAvancar,
   placa,
+  rodapeNoCelular = true,
   children,
 }: {
   cena: Cena
@@ -30,6 +31,8 @@ export default function Tela({
   rotuloAvancar?: string
   /** Título em placa preta, pra ler por cima de um cenário. */
   placa?: boolean
+  /** Falso quando a tela já tem o próprio botão de avançar no celular. */
+  rodapeNoCelular?: boolean
   children: ReactNode
 }) {
   const root = useRef<HTMLElement>(null)
@@ -58,12 +61,30 @@ export default function Tela({
     { scope: root },
   )
 
+  // No celular, avisa enquanto ainda tem página embaixo.
+  const [temMais, setTemMais] = useState(false)
+  useEffect(() => {
+    const medir = () =>
+      setTemMais(document.documentElement.scrollHeight - window.innerHeight - window.scrollY > 48)
+    medir()
+    const observa = new ResizeObserver(medir)
+    observa.observe(document.body)
+    window.addEventListener('scroll', medir, { passive: true })
+    window.addEventListener('resize', medir)
+    return () => {
+      observa.disconnect()
+      window.removeEventListener('scroll', medir)
+      window.removeEventListener('resize', medir)
+    }
+  }, [])
+
   return (
     <section
       ref={root}
-      className={`min-h-svh flex flex-col overflow-clip isolate ${className}`}
+      className={`min-h-dvh flex flex-col overflow-clip isolate ${className}`}
     >
-      <div className="px-5 md:px-12 pt-5">
+      {/* No celular ela fica presa no alto, com os idiomas, e a página rola por baixo. */}
+      <div className="barra max-md:sticky top-0 z-40 px-5 md:px-12 pt-5 max-md:pb-3">
         <button
           type="button"
           onClick={() => irPara('inicio')}
@@ -77,8 +98,8 @@ export default function Tela({
         tabIndex={-1}
         className={`entra outline-none font-black leading-[0.9] tracking-tighter ${
           placa
-            ? 'self-start mx-5 md:mx-12 mt-4 bg-ink text-paper rounded-lg px-4 py-2.5 text-[clamp(1.35rem,3.4vw,2.75rem)]'
-            : 'px-5 md:px-12 mt-6 text-[clamp(2.4rem,7vw,5.5rem)]'
+            ? 'self-start mx-5 md:mx-12 mt-1 md:mt-4 bg-ink text-paper rounded-lg px-4 py-2.5 text-[clamp(1.35rem,3.4vw,2.75rem)]'
+            : 'px-5 md:px-12 mt-3 md:mt-6 text-[clamp(2.4rem,7vw,5.5rem)]'
         }`}
       >
         {titulo}
@@ -86,8 +107,19 @@ export default function Tela({
 
       <div className="flex-1 flex flex-col">{children}</div>
 
+      {temMais ? (
+        <button
+          type="button"
+          aria-label={t.nav.more}
+          onClick={() => window.scrollBy({ top: window.innerHeight * 0.6, behavior: semMovimento() ? 'auto' : 'smooth' })}
+          className="tem-mais md:hidden fixed z-40 bottom-5 left-1/2 -ml-6 grid place-items-center size-12 border-[3px] border-ink bg-verde text-ink rounded-full text-2xl font-bold leading-none cursor-pointer shadow-[0_4px_0_var(--color-ink)]"
+        >
+          &#8595;
+        </button>
+      ) : null}
+
       {seguir ? (
-        <div className="px-5 md:px-12 py-4 md:py-6 flex justify-end">
+        <div className={`px-5 md:px-12 py-4 md:py-6 flex justify-end ${rodapeNoCelular ? '' : 'max-md:hidden'}`}>
           <button
             type="button"
             // Sem rótulo próprio, o botão sai da tela mesmo que o gesto não saia.
