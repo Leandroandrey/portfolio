@@ -6,6 +6,9 @@ import { useGesto } from '../lib/useGesto'
 import type { Copy } from '../i18n/dictionary'
 import { useT } from '../i18n/useT'
 import totem from '../img/totem.webp'
+import chao from '../img/sombra.svg?no-inline'
+import aberta from '../img/cursores/pega.png'
+import fechada from '../img/cursores/fechada.png'
 import Corpo, { type PoseCorpo } from './Corpo'
 
 /**
@@ -22,6 +25,13 @@ const DESCANSO: { pose: PoseCorpo; ms: number }[] = [
   { pose: 'parado', ms: 9000 },
   { pose: 'bracos', ms: 6000 },
 ]
+
+/* Abaixado ele ocupa mais chão. */
+const SOMBRA: Record<string, string> = {
+  aterrissa: 'bottom-[2.5%] h-[7%] w-[66%] -ml-[33%]',
+  levanta: 'bottom-[2.5%] h-[7%] w-[60%] -ml-[30%]',
+  tonto: '-bottom-[5%] h-[13%] w-[80%] -ml-[41%]',
+}
 
 function falaDaAcao(acao: Acao, falas: Copy['machine']['toss']) {
   if (acao === 'caindo') return falas.falling
@@ -43,6 +53,7 @@ export default function Maquina() {
   const boneco = useRef<HTMLDivElement>(null)
   const figura = useRef<HTMLDivElement>(null)
   const caixa = useRef<HTMLDivElement>(null)
+  const sombra = useRef<HTMLImageElement>(null)
   const [estado, setEstado] = useState<Estado>(() => (abertura.feita ? 'menu' : 'espera'))
   // Só o valor de partida: daí em diante quem mexe é o GSAP.
   const [falta] = useState(abertura.feita ? 0 : 1)
@@ -74,6 +85,23 @@ export default function Maquina() {
   useEffect(() => {
     const el = boneco.current
     return () => gsap.killTweensOf(el)
+  }, [])
+
+  // A sombra fica no chão: acompanha ele de lado e encolhe quando ele sobe.
+  useEffect(() => {
+    const seguir = () => {
+      const el = figura.current
+      if (!el || !sombra.current) return
+      const altura = Math.max(0, -Number(gsap.getProperty(el, 'y'))) / el.offsetHeight
+      const perto = 1 - Math.min(0.55, altura * 0.7)
+      gsap.set(sombra.current, {
+        x: Number(gsap.getProperty(el, 'x')),
+        scale: perto,
+        opacity: Number(gsap.getProperty(el, 'opacity')) * perto,
+      })
+    }
+    gsap.ticker.add(seguir)
+    return () => gsap.ticker.remove(seguir)
   }, [])
 
   const andar = (chegada: Estado) => {
@@ -169,6 +197,7 @@ export default function Maquina() {
       ligou ? t.machine.invite : null
     : null
 
+  const dica = agarre.novato && ligou && !acao && (estado === 'espera' || estado === 'menu')
   const noChao = acao === 'aterrissa' || acao === 'tonto' || acao === 'levanta'
 
   return (
@@ -177,7 +206,8 @@ export default function Maquina() {
       className="maquina relative select-none text-ink"
     >
       <div ref={caixa} className="mq-corpo relative">
-        <img src={totem} alt="" draggable={false} width={720} height={1024} className="block w-full h-auto" />
+        <img src={chao} alt="" draggable={false} className="absolute -left-[7%] w-[114%] max-w-none bottom-[-1.6%] h-[4%]" />
+        <img src={totem} alt="" draggable={false} width={720} height={1024} className="relative block w-full h-auto" />
 
         {/* Exatamente em cima do vidro desenhado na imagem. */}
         <div className="mq-tela absolute left-[11.6%] top-[4.6%] w-[76.9%] h-[43%] overflow-hidden bg-ink text-paper flex flex-col p-2.5 lg:p-[clamp(0.6rem,1.6svh,0.9rem)]">
@@ -256,17 +286,34 @@ export default function Maquina() {
         className="boneco absolute pointer-events-none"
         style={{ '--falta': falta } as React.CSSProperties}
       >
+        <img
+          ref={sombra}
+          src={chao}
+          alt=""
+          draggable={false}
+          className={`absolute left-1/2 ${SOMBRA[acao ?? ''] ?? 'bottom-[3.2%] h-[5.4%] w-[44%] -ml-[22%]'}`}
+        />
         <div ref={figura} className="mq-boneco relative h-full origin-[50%_16%]">
           <Corpo
             andando={estado === 'andando' || estado === 'chegando'}
             paraTras={agarre.naDireita}
             pose={pose}
-            className="h-full"
+            sombra={false}
+            // Sentado, quem encosta no piso é o corpo, desenhado mais alto que o pé.
+            className={`h-full ${dica ? 'dica-corpo' : ''} ${acao === 'tonto' ? 'translate-y-[8.5%]' : ''}`}
           />
           <div
             {...agarre.area}
             className="absolute inset-y-0 left-[33%] right-[34%] pointer-events-auto touch-none cursor-grab active:cursor-grabbing"
           />
+          {/* Uma mão vem, puxa ele pela gola e solta: é assim que se brinca. Some
+              pra sempre depois que a pessoa pega ele. */}
+          {dica ? (
+            <span className="dica-mao absolute left-[53.5%] top-[20.5%] size-8 [image-rendering:pixelated] pointer-events-none">
+              <img src={aberta} alt="" draggable={false} className="dica-aberta absolute inset-0 size-full" />
+              <img src={fechada} alt="" draggable={false} className="dica-fechada absolute inset-0 size-full" />
+            </span>
+          ) : null}
           {balao ? (
             <span
               key={balao}

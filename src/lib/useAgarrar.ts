@@ -1,6 +1,27 @@
 import { useEffect, useRef, useState, type PointerEvent, type RefObject, type TouchEvent } from 'react'
 import { gsap, semMovimento } from './gsap'
 
+const JA_PEGOU = 'ja-pegou'
+
+// Navegador que bloqueia o armazenamento só perde a memória da dica.
+function lembrarQuePegou() {
+  try {
+    localStorage.setItem(JA_PEGOU, '1')
+  } catch {
+    /* sem armazenamento */
+  }
+}
+
+function jaPegou() {
+  // Em desenvolvimento a dica volta a cada recarga, pra dar pra conferir.
+  if (import.meta.env.DEV) return false
+  try {
+    return localStorage.getItem(JA_PEGOU) === '1'
+  } catch {
+    return false
+  }
+}
+
 const GRAVIDADE = 0.0034 // px por ms²
 
 /** O que o personagem está fazendo enquanto é carregado, cai e se recompõe. */
@@ -53,6 +74,8 @@ export function useAgarrar(
 ) {
   const [acao, setAcao] = useState<Acao | null>(null)
   const [naDireita, setNaDireita] = useState(false)
+  // Quem nunca pegou o personagem ainda não sabe que dá.
+  const [novato, setNovato] = useState(() => !jaPegou())
   const pega = useRef<Pega | null>(null)
   const queda = useRef<gsap.core.Timeline | null>(null)
   const relogio = useRef(0)
@@ -112,6 +135,8 @@ export function useAgarrar(
     if (!liberado || pega.current || e.button !== 0) return
     const el = corpo.current!
     cancelar()
+    setNovato(false)
+    lembrarQuePegou()
     gsap.set(el, { rotation: 0 })
     const x = Number(gsap.getProperty(el, 'x'))
     const y = Number(gsap.getProperty(el, 'y'))
@@ -227,6 +252,7 @@ export function useAgarrar(
 
   return {
     acao,
+    novato,
     naDireita,
     setNaDireita,
     cancelar,

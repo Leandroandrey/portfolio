@@ -39,6 +39,44 @@ const MAO = [
   '   #oooooo#   ',
   '   ########   ',
 ]
+// Não são cursores: é a dica, na abertura, de que dá pra pegar o personagem.
+// A mão chega aberta e fecha na gola dele.
+const PEGA = [
+  '       ##       ',
+  '   ####oo###    ',
+  '  #oo##oo#oo#   ',
+  '  #oo##oo#oo### ',
+  '   #oo#oo#oo#oo#',
+  '   #oo#oo#oo#oo#',
+  ' ## #oooooooooo#',
+  '#oo##oooooooooo#',
+  '#ooo#oooooooooo#',
+  ' #ooooooooooooo#',
+  '  #oooooooooooo#',
+  '  #ooooooooooo# ',
+  '   #oooooooooo# ',
+  '    #oooooooo#  ',
+  '    #oooooooo#  ',
+  '    ##########  ',
+]
+const FECHADA = [
+  '                ',
+  '                ',
+  '                ',
+  '                ',
+  '    ## ## ##    ',
+  '   #oo#oo#oo##  ',
+  '   #oooooooo#o# ',
+  '  ##ooooooooooo#',
+  ' #ooooooooooooo#',
+  ' #ooooooooooooo#',
+  '  #oooooooooooo#',
+  '  #ooooooooooo# ',
+  '   #oooooooooo# ',
+  '    #oooooooo#  ',
+  '    #oooooooo#  ',
+  '    ##########  ',
+]
 const COR = { '#': [13, 13, 13, 255], o: [244, 241, 234, 255], ' ': [0, 0, 0, 0] }
 
 async function gerar(nome, linhas, cores) {
@@ -54,3 +92,5 @@ async function gerar(nome, linhas, cores) {
 await mkdir('src/img/cursores', { recursive: true })
 await gerar('seta', SETA, COR)
 await gerar('mao', MAO, COR)
+await gerar('pega', PEGA, COR)
+await gerar('fechada', FECHADA, COR)

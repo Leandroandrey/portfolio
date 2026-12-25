@@ -82,7 +82,7 @@ export default function Inicio() {
       </div>
 
       {/* De pé no piso do saguão. */}
-      <div className="mt-14 lg:mt-0 lg:absolute lg:left-[82%] lg:-translate-x-1/2 lg:bottom-[var(--piso)]">
+      <div className="mt-auto pt-14 lg:mt-0 lg:pt-0 lg:absolute lg:left-[82%] lg:-translate-x-1/2 lg:bottom-[var(--piso)]">
         <Maquina />
       </div>
     </section>
