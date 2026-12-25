@@ -4,6 +4,9 @@ import { CENAS, useIrPara, type Cena } from '../lib/cenas'
 import { useGesto } from '../lib/useGesto'
 import { useT } from '../i18n/useT'
 
+/* Quem volta a uma tela já viu ela se montar: encontra tudo no lugar. */
+const vistas = new Set<Cena>()
+
 /**
  * Moldura das telas internas: voltar ao menu em cima, próxima tela embaixo.
  * Tudo com a classe `entra` aparece em sequência quando a tela abre.
@@ -40,7 +43,7 @@ export default function Tela({
 
   useGSAP(
     () => {
-      if (semMovimento()) return
+      if (semMovimento() || vistas.has(cena)) return
       gsap.from('.entra', {
         y: 20,
         autoAlpha: 0,
@@ -49,6 +52,7 @@ export default function Tela({
         delay: 0.3,
         ease: 'back.out(1.6)',
         clearProps: 'transform,opacity,visibility',
+        onComplete: () => void vistas.add(cena),
       })
     },
     { scope: root },
@@ -57,7 +61,7 @@ export default function Tela({
   return (
     <section
       ref={root}
-      className={`min-h-svh flex flex-col overflow-hidden isolate ${className}`}
+      className={`min-h-svh flex flex-col overflow-clip isolate ${className}`}
     >
       <div className="px-5 md:px-12 pt-5">
         <button

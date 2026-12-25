@@ -14,29 +14,77 @@ export const CONTACT = {
 } as const
 
 /*
-  A lista da seção STACK é só de nomes: o logo (ou a sigla) de cada um mora no
-  registro em data/tech.ts, que é o mesmo consultado pelos cards do carrossel.
-  Como o tipo é TechName, um nome que não exista lá quebra o build em vez de
-  render um círculo vazio.
+  A tela de Tecnologias. O logo (ou a sigla) mora em data/tech.ts, o mesmo
+  registro dos projetos; como a chave é TechName, nome que não exista lá quebra
+  o build. Aqui fica a cor da marca que preenche o bloco de cada uma. `escuro`
+  é o desenho em preto, pras cores claras em que o branco sumiria.
 */
-export const STACK: TechName[] = [
-  'Angular',
-  'React',
-  'TypeScript',
-  'C#',
-  '.NET 8',
-  'ASP.NET Core',
-  '.NET MAUI',
-  'SQL Server',
-  'PostgreSQL',
-  'Docker',
-  'XState',
-  'Zustand',
-  'Playwright',
-  'Vitest',
-  'SignalR',
-  'Vite',
-  'Claude Code',
+export type Item = { nome: TechName; cor: string; escuro?: true }
+export type Grupo = 'back' | 'front' | 'infra' | 'apps' | 'dados' | 'ia' | 'video'
+
+export const STACK: { grupo: Grupo; itens: Item[] }[] = [
+  {
+    grupo: 'back',
+    itens: [
+      { nome: 'C#', cor: '#68217A' },
+      { nome: '.NET 10', cor: '#512BD4' },
+      { nome: 'ASP.NET Core', cor: '#0B6CBD' },
+      { nome: 'EF Core', cor: '#8A3FA0' },
+      { nome: 'APIs REST', cor: '#0F7A5A' },
+      { nome: 'SignalR', cor: '#0A7E8C' },
+    ],
+  },
+  {
+    grupo: 'dados',
+    itens: [
+      { nome: 'PostgreSQL', cor: '#4169E1' },
+      { nome: 'SQL Server', cor: '#CC2927' },
+    ],
+  },
+  {
+    grupo: 'front',
+    itens: [
+      { nome: 'Angular', cor: '#DD0031' },
+      { nome: 'React', cor: '#61DAFB', escuro: true },
+      { nome: 'TypeScript', cor: '#3178C6' },
+      { nome: 'JavaScript', cor: '#F7DF1E', escuro: true },
+      { nome: 'Tailwind CSS', cor: '#22C3DD', escuro: true },
+    ],
+  },
+  {
+    grupo: 'apps',
+    itens: [
+      { nome: '.NET MAUI', cor: '#7B45E0' },
+      { nome: 'WinForms', cor: '#1F5FA8' },
+    ],
+  },
+  {
+    grupo: 'infra',
+    itens: [
+      { nome: 'Docker', cor: '#1D74D6' },
+      { nome: 'Cloudflare', cor: '#F38020', escuro: true },
+      { nome: 'Linux', cor: '#FCC624', escuro: true },
+      { nome: 'Entra ID', cor: '#0078D4' },
+      { nome: 'Git', cor: '#F05032', escuro: true },
+      { nome: 'Playwright', cor: '#23862A' },
+    ],
+  },
+  {
+    grupo: 'ia',
+    itens: [
+      { nome: 'Claude Code', cor: '#D97757', escuro: true },
+      { nome: 'Codex', cor: '#0D0D0D' },
+    ],
+  },
+  {
+    grupo: 'video',
+    itens: [
+      { nome: 'Nano Banana (Gemini)', cor: '#FFD23F', escuro: true },
+      { nome: 'Higgsfield', cor: '#C8F31D', escuro: true },
+      { nome: 'Kling', cor: '#1677D2' },
+      { nome: 'Seedance', cor: '#7A3FF2' },
+    ],
+  },
 ]
 
 /*

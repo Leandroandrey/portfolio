@@ -75,6 +75,26 @@ export function useAgarrar(
     }
   }, [corpo])
 
+  // O lugar onde ele caiu é medido na largura da janela. Se ela muda (celular
+  // virado, janela diminuída), ele poderia ficar fora da tela: volta pro lugar.
+  useEffect(() => {
+    let largura = window.innerWidth
+    const aoMudar = () => {
+      if (window.innerWidth === largura) return
+      largura = window.innerWidth
+      if (!liberado) return
+      clearTimeout(relogio.current)
+      queda.current?.kill()
+      pega.current = null
+      gsap.killTweensOf(corpo.current)
+      gsap.set(corpo.current, { x: 0, y: 0, rotation: 0 })
+      setAcao(null)
+      setNaDireita(false)
+    }
+    window.addEventListener('resize', aoMudar)
+    return () => window.removeEventListener('resize', aoMudar)
+  }, [corpo, liberado])
+
   const aplicar = (p: Pega) =>
     gsap.set(corpo.current, {
       x: p.x - p.dx,
@@ -183,20 +203,21 @@ export function useAgarrar(
     }
 
     const tombo = altura > el.offsetHeight * 0.18
-    setAcao(altura > 12 ? 'caindo' : 'aterrissa')
+    setAcao(tombo ? 'caindo' : altura > 12 ? 'pendurado' : 'aterrissa')
     const tl = gsap.timeline({ onComplete: () => setAcao(null) })
     tl.to(el, { x, duration: voo, ease: 'none' }, 0)
       .to(el, { rotation: 0, duration: voo, ease: 'power1.in' }, 0)
       .to(el, { y: -altura, duration: subida, ease: 'power1.out' }, 0)
       .to(el, { y: 0, duration: descida, ease: 'power1.in' }, subida)
-      .call(() => setAcao('aterrissa'), [], voo)
+    // Caiu de alto: estatelado primeiro, e só depois se apoia e levanta.
+    // De baixo é só dobrar o joelho.
+    tl.call(() => setAcao(tombo ? 'tonto' : 'aterrissa'), [], voo)
     if (tombo) {
       // Um quique curto e o susto.
       tl.to(el, { y: -14, duration: 0.09, ease: 'power1.out' })
         .to(el, { y: 0, duration: 0.09, ease: 'power1.in' })
-        .call(() => setAcao('tonto'), [], '+=0.12')
-        .call(() => setAcao('levanta'), [], '+=1.3')
-        .call(() => setAcao('limpa'), [], '+=0.45')
+        .call(() => setAcao('levanta'), [], '+=1.5')
+        .call(() => setAcao('limpa'), [], '+=0.55')
         .to(el, { y: 0, duration: 1.2 })
     } else {
       tl.call(() => setAcao('levanta'), [], '+=0.22').to(el, { y: 0, duration: 0.22 })

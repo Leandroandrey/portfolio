@@ -16,14 +16,11 @@ import Corpo, { type PoseCorpo } from './Corpo'
  */
 type Estado = 'chegando' | 'espera' | 'andando' | 'apertando' | 'menu'
 
-/* O que ele faz parado ao lado da máquina. `balao` é índice em machine.bubbles. */
-const DESCANSO: { pose: PoseCorpo; balao: number | null; ms: number }[] = [
-  { pose: 'parado', balao: null, ms: 3600 },
-  { pose: 'notebook', balao: null, ms: 2600 },
-  { pose: 'ferramenta', balao: 1, ms: 2000 },
-  { pose: 'comemora', balao: 2, ms: 2000 },
-  { pose: 'bracos', balao: null, ms: 3600 },
-  { pose: 'jogando', balao: 3, ms: 2800 },
+/* Parado ao lado da máquina ele só troca de postura, sem disputar atenção com
+   o menu. As outras poses aparecem na trajetória e no contato. */
+const DESCANSO: { pose: PoseCorpo; ms: number }[] = [
+  { pose: 'parado', ms: 9000 },
+  { pose: 'bracos', ms: 6000 },
 ]
 
 function falaDaAcao(acao: Acao, falas: Copy['machine']['toss']) {
@@ -91,6 +88,11 @@ export default function Maquina() {
     gsap.set(figura.current, { y: 0, rotation: 0, autoAlpha: 1 })
     const { m41 } = new DOMMatrix(getComputedStyle(boneco.current!).transform)
     const distancia = m41 + Number(gsap.getProperty(figura.current, 'x'))
+    // Já está do lado da máquina: é só esticar o braço.
+    if (Math.abs(distancia) < 8) {
+      setEstado(chegada)
+      return
+    }
     const duration = gsap.utils.clamp(
       0.35,
       2.2,
@@ -163,10 +165,9 @@ export default function Maquina() {
   const balao = acao
     ? falaDaAcao(acao, t.machine.toss)
     : estado === 'espera'
-    ? t.machine.bubbles[0]
-    : estado === 'menu' && descanso.balao !== null
-      ? t.machine.bubbles[descanso.balao]
-      : null
+    ? // Só convida depois que o botão aparece na tela da máquina.
+      ligou ? t.machine.invite : null
+    : null
 
   const noChao = acao === 'aterrissa' || acao === 'tonto' || acao === 'levanta'
 
@@ -218,7 +219,13 @@ export default function Maquina() {
                 <button
                   key={o.target}
                   type="button"
-                  onClick={() => irPara(o.target)}
+                  // O dedo dele alcança a primeira tecla: nessa, é ele quem aperta.
+                  // Clicou de novo no meio do caminho, vai direto.
+                  onClick={() =>
+                    o.target === 'trajetoria' && estado === 'menu'
+                      ? andar('apertando')
+                      : irPara(o.target)
+                  }
                   onPointerEnter={(e) => e.pointerType === 'mouse' && setApontada(i)}
                   onPointerLeave={() => setApontada(null)}
                   onFocus={() => setApontada(i)}

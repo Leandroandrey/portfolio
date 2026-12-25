@@ -9,7 +9,7 @@ export default function Cartucho({ capa, nome }: { capa: string; nome: string })
           ))}
         </span>
         <span className="block border-4 border-ink rounded-lg overflow-hidden">
-          <img src={capa} alt="" draggable={false} width={576} height={576} className="block w-full h-auto [image-rendering:pixelated]" />
+          <img src={capa} alt="" draggable={false} width={720} height={720} className="block w-full h-auto" />
           <span className="block bg-verde border-t-4 border-ink px-2 py-1.5 font-black text-xs md:text-sm leading-tight tracking-tight truncate text-center">
             {nome}
           </span>

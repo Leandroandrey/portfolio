@@ -31,7 +31,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'mac-monstro',
     url: 'https://macmonstro.pages.dev',
-    techs: ['React 19', 'TypeScript', 'Zustand', 'Cloudflare Pages', 'Cloudflare D1'],
+    techs: ['React 19', 'TypeScript', 'Cloudflare Pages', 'Cloudflare D1'],
   },
   {
     id: 'portal-monitoramento',
@@ -39,7 +39,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'autoatendimento-novo',
-    techs: ['React 19', 'XState', 'Zustand', '.NET 8', 'PostgreSQL'],
+    techs: ['React 19', 'XState', '.NET 8', 'PostgreSQL'],
   },
   {
     id: 'monitoramento',

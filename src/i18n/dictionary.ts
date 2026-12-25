@@ -1,11 +1,13 @@
 import type { Cena } from '../lib/cenas'
+import type { Grupo } from '../data/contact'
 import type { ProjectId } from '../data/projects'
 
-export type Lang = 'pt' | 'en'
+export const LANGS = ['pt', 'en', 'es'] as const
+export type Lang = (typeof LANGS)[number]
 
 /**
  * O tipo Copy é o contrato. Se você adicionar uma chave no `pt` e esquecer
- * no `en`, o `tsc` quebra o build — é isso que impede os dois idiomas de
+ * num dos outros, o `tsc` quebra o build — é isso que impede os idiomas de
  * saírem do lugar um do outro com o tempo.
  *
  * `projects.items` é um Record indexado por ProjectId, não uma lista. Com
@@ -31,7 +33,14 @@ export type Copy = {
     // `part` é a peça que a máquina em miniatura ganha naquele ano.
     items: { year: string; part: string; role: string; body: string }[]
   }
-  stack: { title: string }
+  stack: {
+    title: string
+    groups: Record<Grupo, string>
+    hint: string
+    /** {tech} e {n} são trocados na hora. */
+    used: string
+    usedOnce: string
+  }
   projects: {
     title: string
     cta: string
@@ -46,8 +55,8 @@ export type Copy = {
     /** Botão da tela de espera, que põe o personagem pra andar. */
     start: string
     skip: string
-    // Balões do personagem: convite, errou, funcionou, jogando.
-    bubbles: [string, string, string, string]
+    /** Balão do personagem enquanto ninguém apertou nada. */
+    invite: string
     /** Quando alguém carrega o personagem e solta. */
     toss: { held: string; falling: string; dizzy: string; fine: string }
     ops: { label: string; target: Cena; out: string[] }[]
@@ -57,8 +66,6 @@ export type Copy = {
     lead: string
     phoneNote: string
     email: string
-    receipt: string
-    thanks: string
   }
   toggle: { label: string }
 }
@@ -108,7 +115,21 @@ export const dict: Record<Lang, Copy> = {
         },
       ],
     },
-    stack: { title: 'TECNOLOGIAS' },
+    stack: {
+      title: 'TECNOLOGIAS',
+      groups: {
+        back: 'Back-end',
+        front: 'Front-end',
+        infra: 'Infra e ferramentas',
+        dados: 'Banco de dados',
+        apps: 'Desktop e mobile',
+        ia: 'IA pra código',
+        video: 'IA pra imagem e vídeo',
+      },
+      hint: 'Esse é o meu inventário. Escolhe um item aí.',
+      used: '{tech}: usei em {n} projetos daqui.',
+      usedOnce: '{tech}: usei em 1 projeto daqui.',
+    },
     projects: {
       title: 'O QUE EU CONSTRUÍ',
       cta: 'Ver no ar',
@@ -148,12 +169,12 @@ export const dict: Record<Lang, Copy> = {
         cofre: {
           name: 'Cofre para gestão de numerário',
           tag: 'No trabalho',
-          body: "Comecei corrigindo problemas em produção. Depois, refiz boa parte da interface e da experiência de uso.",
+          body: "Corrigi erros críticos, melhorei o uso das telas e cuidei das traduções. Também mantive a parte em .NET 6 que roda no Linux.",
         },
         'autoatendimento-legado': {
           name: 'Autoatendimento: versão legada',
           tag: 'No trabalho',
-          body: "Um cofre que conta as cédulas e deixa cair num malote. Fiz a modelagem dos dados, a WebAPI e o front-end.",
+          body: "Fiz de ponta a ponta: a modelagem dos dados em SQL Server, a WebAPI em .NET 8 e as telas em Angular 19.",
         },
         equipamento: {
           name: 'Equipamento de automação bancária',
@@ -173,7 +194,7 @@ export const dict: Record<Lang, Copy> = {
       intro: ['Eu sou o Leandro.', 'Por onde a gente começa?'],
       start: 'Começar',
       skip: 'Ir direto ao menu',
-      bubbles: ['Bora, toca em Começar!', 'Bah, bugou!', 'Aí sim!', 'Só mais uma partida!'],
+      invite: 'Bora, toca em Começar!',
       toss: { held: 'Ô, me larga!', falling: 'Eitaaa!', dizzy: 'Bah...', fine: 'Suave, tô vivo.' },
       ops: [
         {
@@ -203,10 +224,8 @@ export const dict: Record<Lang, Copy> = {
       lead: 'O melhor caminho é o e-mail ou o LinkedIn.',
       phoneNote: 'Telefone',
       email: 'E-mail',
-      receipt: 'COMPROVANTE DE CONTATO',
-      thanks: 'Obrigado pela visita.',
     },
-    toggle: { label: 'Mudar idioma para inglês' },
+    toggle: { label: 'Idioma' },
   },
 
   en: {
@@ -253,7 +272,21 @@ export const dict: Record<Lang, Copy> = {
         },
       ],
     },
-    stack: { title: 'TECHNOLOGIES' },
+    stack: {
+      title: 'TECHNOLOGIES',
+      groups: {
+        back: 'Back end',
+        front: 'Front end',
+        infra: 'Infra and tools',
+        dados: 'Databases',
+        apps: 'Desktop and mobile',
+        ia: 'AI for code',
+        video: 'AI for images and video',
+      },
+      hint: "This is my inventory. Go on, pick an item.",
+      used: '{tech}: used in {n} projects here.',
+      usedOnce: '{tech}: used in 1 project here.',
+    },
     projects: {
       title: "WHAT I'VE BUILT",
       cta: 'See it live',
@@ -293,12 +326,12 @@ export const dict: Record<Lang, Copy> = {
         cofre: {
           name: 'Cash management vault',
           tag: 'At work',
-          body: "I started by fixing production issues, then redesigned much of the interface and user experience.",
+          body: "I fixed critical errors, made the screens easier to use and handled the translations. I also maintained the .NET 6 side running on Linux.",
         },
         'autoatendimento-legado': {
           name: 'Self-service terminal: legacy version',
           tag: 'At work',
-          body: "A safe that counts banknotes and drops them into a cash bag. I did the data modelling, the WebAPI and the front end.",
+          body: "I built it end to end: data modelling in SQL Server, the WebAPI in .NET 8 and the screens in Angular 19.",
         },
         equipamento: {
           name: 'Banking automation hardware',
@@ -318,7 +351,7 @@ export const dict: Record<Lang, Copy> = {
       intro: ["I'm Leandro.", 'Where do we start?'],
       start: 'Start',
       skip: 'Go straight to the menu',
-      bubbles: ['Come on, press Start!', 'Ugh, a bug!', 'There we go!', 'Just one more match!'],
+      invite: 'Come on, press Start!',
       toss: { held: 'Yo, let me go!', falling: 'Whoaaa!', dizzy: 'Oof...', fine: "All good, I'm alive." },
       ops: [
         {
@@ -348,9 +381,164 @@ export const dict: Record<Lang, Copy> = {
       lead: 'Email or LinkedIn are the best ways to reach me.',
       phoneNote: 'Phone',
       email: 'Email',
-      receipt: 'CONTACT RECEIPT',
-      thanks: 'Thanks for stopping by.',
     },
-    toggle: { label: 'Switch language to Portuguese' },
+    toggle: { label: 'Language' },
+  },
+
+  es: {
+    hero: {
+      rolePrefix: 'DESARROLLADOR',
+      roleSuffix: '',
+      place: 'GRAVATAÍ · BRASIL',
+      lead: 'Empecé armando máquinas de automatización bancaria en la línea de producción. Hoy escribo el software que corre dentro de ellas.',
+    },
+    timeline: {
+      title: 'CÓMO LLEGUÉ HASTA ACÁ',
+      level: 'Nivel',
+      next: 'Siguiente nivel',
+      items: [
+        {
+          year: '2019',
+          part: 'Estructura',
+          role: 'Auxiliar de Montaje',
+          body: 'Armaba y probaba equipos de automatización bancaria en la línea de producción. Ahí conocí las máquinas por dentro.',
+        },
+        {
+          year: '2021',
+          part: 'Diagnóstico',
+          role: 'Asistente de Operaciones',
+          body: 'Leía los logs para descubrir por qué había fallado una máquina. Así terminé en el desarrollo.',
+        },
+        {
+          year: '2023',
+          part: 'Periféricos',
+          role: 'Analista de Soporte y Dev Back End',
+          body: 'Escribí mis primeras APIs en .NET y pantallas en Windows Forms que hablaban con pinpad, impresora y escáner.',
+        },
+        {
+          year: '2025',
+          part: 'Interfaz',
+          role: 'Desarrollador Full Stack',
+          body: 'Pasé a hacer el sistema de punta a punta: pantallas en Angular y React, API en .NET y base de datos.',
+        },
+        {
+          year: '2026',
+          part: 'Arquitectura',
+          role: 'Desarrollador de Software II',
+          body: 'Hoy también ayudo a decidir cómo se va a armar el sistema, antes de escribir código. Y terminé el posgrado en Desarrollo Full Stack para la Nube, en la UNESC.',
+        },
+      ],
+    },
+    stack: {
+      title: 'TECNOLOGÍAS',
+      groups: {
+        back: 'Back-end',
+        front: 'Front-end',
+        infra: 'Infra y herramientas',
+        dados: 'Bases de datos',
+        apps: 'Desktop y móvil',
+        ia: 'IA para código',
+        video: 'IA para imagen y video',
+      },
+      hint: 'Este es mi inventario. Dale, elige un ítem.',
+      used: '{tech}: en {n} proyectos de acá.',
+      usedOnce: '{tech}: en 1 proyecto de acá.',
+    },
+    projects: {
+      title: 'LO QUE CONSTRUÍ',
+      cta: 'Ver en línea',
+      prev: 'Proyecto anterior',
+      next: 'Proyecto siguiente',
+      items: {
+        'mac-monstro': {
+          name: 'Mac Monstro',
+          tag: 'Proyecto propio, cliente real',
+          body: 'Sistema de pedidos y gestión de una hamburguesería: menú digital, Pix y tarjeta, stock, fidelidad y finanzas. Ya pasó los 220 pedidos finalizados.',
+        },
+        'portal-monitoramento': {
+          name: 'Portal web de monitoreo',
+          tag: 'En el trabajo',
+          body: 'Definí la arquitectura junto con el liderazgo técnico: un solo portal, con los datos de cada cliente separados. Escribo desde la base de datos hasta la pantalla y preparo las imágenes Docker que publica el equipo de infraestructura.',
+        },
+        'autoatendimento-novo': {
+          name: 'Autoservicio: nueva generación',
+          tag: 'En el trabajo',
+          body: 'Modelé el flujo de las pantallas como una máquina de estados. Cada paso tiene sus transiciones definidas, sin depender de condiciones anidadas.',
+        },
+        monitoramento: {
+          name: 'Modernización de un sistema de monitoreo',
+          tag: 'En el trabajo',
+          body: 'Modernización de un sistema heredado: migración de base de datos, auditoría de operadores y panel en tiempo real con envío de comandos SNMP.',
+        },
+        'admin-multiplataforma': {
+          name: 'Aplicaciones administrativas multiplataforma',
+          tag: 'En el trabajo',
+          body: 'Inicio de sesión corporativo, tres idiomas e informes en PDF. Separé el código común en bibliotecas que reutiliza todo el equipo.',
+        },
+        tokens: {
+          name: 'Gestión y monitoreo de tokens',
+          tag: 'En el trabajo',
+          body: 'Generación y seguimiento de tokens, con gráficos interactivos e interfaz en tres idiomas.',
+        },
+        cofre: {
+          name: 'Caja fuerte para gestión de efectivo',
+          tag: 'En el trabajo',
+          body: 'Corregí errores críticos, mejoré el uso de las pantallas y me encargué de las traducciones. También mantuve la parte en .NET 6 que corre en Linux.',
+        },
+        'autoatendimento-legado': {
+          name: 'Autoservicio: versión heredada',
+          tag: 'En el trabajo',
+          body: 'Lo hice de punta a punta: el modelado de datos en SQL Server, la WebAPI en .NET 8 y las pantallas en Angular 19.',
+        },
+        equipamento: {
+          name: 'Equipo de automatización bancaria',
+          tag: 'En el trabajo',
+          body: 'Front-end que corre dentro del equipo y habla con el software nativo por WebView2. Es el mismo tipo de máquina que yo armaba en 2019.',
+        },
+        videos: {
+          name: 'Videos escritos en código',
+          tag: 'Proyecto propio',
+          body: 'Videos de promoción de la hamburguesería hechos en código. Cada escena es un componente React, y Remotion genera el archivo final.',
+        },
+      },
+    },
+    nav: { menu: 'Menú' },
+    machine: {
+      hello: '¡Buenas!',
+      intro: ['Soy Leandro.', '¿Por dónde empezamos?'],
+      start: 'Empezar',
+      skip: 'Ir directo al menú',
+      invite: '¡Dale, toca Empezar!',
+      toss: { held: '¡Ey, suéltame!', falling: '¡Uuuy!', dizzy: 'Uf...', fine: 'Tranqui, sigo vivo.' },
+      ops: [
+        {
+          label: 'Trayectoria',
+          target: 'trajetoria',
+          out: ['De la línea de montaje, en 2019, a Desarrollador de Software II.'],
+        },
+        {
+          label: 'Proyectos',
+          target: 'projetos',
+          out: ['Autoservicio, monitoreo y un sistema propio en uso.'],
+        },
+        {
+          label: 'Tecnologías',
+          target: 'stack',
+          out: ['C#, .NET, Angular, React, PostgreSQL y Docker.'],
+        },
+        {
+          label: 'Contacto',
+          target: 'contato',
+          out: ['Lo mejor es el e-mail o LinkedIn.'],
+        },
+      ],
+    },
+    contact: {
+      title: 'HABLEMOS',
+      lead: 'Lo mejor es escribirme por e-mail o LinkedIn.',
+      phoneNote: 'Teléfono',
+      email: 'E-mail',
+    },
+    toggle: { label: 'Idioma' },
   },
 }

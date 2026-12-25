@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { semMovimento } from './lib/gsap'
 import { abertura, CENAS, cenaDoEndereco, NavegacaoContext, type Cena } from './lib/cenas'
-import SpinCursor from './components/originkit/ui/spin-cursor'
 import LangToggle from './components/LangToggle'
 import Inicio from './sections/Inicio'
 import Trajetoria from './sections/Trajetoria'
@@ -49,12 +48,13 @@ export default function App() {
       document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true })
     }
 
+    const peloMenu = nova === 'inicio' || atual.current === 'inicio'
+    document.documentElement.dataset.direcao = peloMenu ? (avanca ? 'mergulha' : 'emerge') : avanca ? 'avanca' : 'volta'
+
     // Navegador sem suporte só troca a tela, sem efeito.
     if (!document.startViewTransition || semMovimento()) {
       mostrar()
     } else {
-      const peloMenu = nova === 'inicio' || atual.current === 'inicio'
-      document.documentElement.dataset.direcao = peloMenu ? (avanca ? 'mergulha' : 'emerge') : avanca ? 'avanca' : 'volta'
       // finished rejeita se a aba for escondida no meio. A tela já trocou.
       await document.startViewTransition(mostrar).finished.catch(() => {})
     }
@@ -76,7 +76,6 @@ export default function App() {
   return (
     <NavegacaoContext.Provider value={irPara}>
       <LangToggle />
-      <SpinCursor />
       <main data-cena={cena} className="font-display">
         <Tela key={cena} />
       </main>

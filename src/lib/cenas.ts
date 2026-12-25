@@ -8,6 +8,14 @@ import { createContext, useContext } from 'react'
  */
 export const abertura = { feita: false }
 
+/**
+ * Onde a pessoa parou nas telas que têm etapas. Voltando da tela seguinte, ela
+ * reencontra a mesma etapa; entrando pelo menu, começa do início.
+ */
+export const parou = { trajetoria: 0, projetos: 0 }
+export const etapaInicial = (cena: keyof typeof parou) =>
+  document.documentElement.dataset.direcao === 'volta' ? parou[cena] : 0
+
 export const CENAS = ['inicio', 'trajetoria', 'projetos', 'stack', 'contato'] as const
 export type Cena = (typeof CENAS)[number]
 

@@ -18,6 +18,9 @@ export function useGesto(avancar?: () => void, voltar?: () => void) {
     let ultimaAcao = abriuEm
     // Infinito: a inércia que sobrou da tela anterior não conta como empurrão.
     let ultimoDelta = Infinity
+    // A roda que trouxe a pessoa até aqui precisa parar antes de valer de novo,
+    // senão um giro só atravessa várias telas.
+    let parou = false
     let toque: { x: number; y: number; fim: boolean; topo: boolean } | null = null
 
     const noFim = () =>
@@ -32,11 +35,12 @@ export function useGesto(avancar?: () => void, voltar?: () => void) {
       // A inércia do trackpad só perde força. Evento que mantém ou aumenta é a
       // roda do mouse girando sem parar, e continua valendo.
       const empurrou = forca >= 80 && forca >= ultimoDelta
+      if (agora - ultimaRoda > 220) parou = true
       const gestoNovo = agora - ultimaRoda > 220 || empurrou
       ultimaRoda = agora
       ultimoDelta = forca
       // Um passo por vez, com tempo da animação anterior aparecer.
-      if (!gestoNovo || agora - abriuEm < 600 || agora - ultimaAcao < 450) return
+      if (!parou || !gestoNovo || agora - abriuEm < 600 || agora - ultimaAcao < 450) return
       const acao =
         e.deltaY > 0 ? noFim() && acoes.current.avancar : noTopo() && acoes.current.voltar
       if (!acao) return

@@ -32,23 +32,21 @@ body {
 }
 
 
-/* Borda serrilhada de papel de comprovante. */
-.picote {
-  --dente: 12px;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg)
-    50% / var(--dente) 100%;
+/*
+  Cursor em pixel, mas do próprio navegador: anda na velocidade do sistema.
+  Desenhado por JavaScript ele chega sempre um pouco depois da mão.
+*/
+:root {
+  cursor: url('./img/cursores/seta.png') 0 0, auto;
 }
 
-.codigo-barras {
-  background: repeating-linear-gradient(
-    90deg,
-    var(--color-ink) 0 2px,
-    transparent 2px 5px,
-    var(--color-ink) 5px 9px,
-    transparent 9px 11px,
-    var(--color-ink) 11px 12px,
-    transparent 12px 16px
-  );
+:is(a[href], button:not(:disabled)) {
+  cursor: url('./img/cursores/mao.png') 9 1, pointer;
+}
+
+/* O mural de contatos: cortiça em pixels grandes, com moldura de madeira. */
+.cortica {
+  background: #b98552 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='84' shape-rendering='crispEdges'><path fill='%23a5713f' d='M8 12h8v4H8zM60 4h4v4h-4zM36 40h8v4h-8zM84 56h4v4h-4zM16 68h4v4h-4z'/><path fill='%23cb9a66' d='M28 20h4v4h-4zM72 28h8v4h-8zM4 44h4v4H4zM52 64h8v4h-8z'/><path fill='%238f5f33' d='M48 16h4v4h-4zM20 52h4v4h-4zM68 76h4v4h-4zM88 36h4v4h-4z'/></svg>");
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -119,12 +117,59 @@ body {
 .mundo-cena {
   background-position: bottom center;
   background-size: cover;
-  image-rendering: pixelated;
 }
 
-/* Altura do piso no saguão: uns 11% da imagem (2688x1239), que preenche a tela. */
+/*
+  O mural tem 22em de largura, e tudo dentro dele é em em. No computador ele
+  fica preso à parede do desenho, que preenche a tela por `cover`: o tamanho e
+  o lugar saem da largura e da altura da cena, acima da cama.
+*/
+.mural {
+  --largura: min(100vw - 2.5rem, 28rem);
+  width: var(--largura);
+  font-size: calc(var(--largura) / 22);
+  justify-self: center;
+}
+
+@media (min-width: 64rem) {
+  .mural {
+    --cena-a: max(100svh, 56.25vw);
+    --cena-l: calc(var(--cena-a) * 16 / 9);
+    --largura: calc(var(--cena-l) * 0.215);
+    position: absolute;
+    bottom: calc(var(--cena-a) * 0.475);
+    right: max(1.5rem, calc((100vw - var(--cena-l)) / 2 + var(--cena-l) * 0.045));
+  }
+}
+
+/* Em pé a página é comprida: o quarto fica embaixo, na escala dele, com a mesa
+   à vista, e a parede sobe lisa atrás do mural. */
+@media (max-width: 63.99rem) {
+  .quarto {
+    background-color: #2f9f63;
+    background-image: none;
+  }
+
+  .quarto::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 150px;
+    height: calc(74svh + 5rem);
+    background: var(--cena-quarto) 44% bottom / auto 100%;
+    mask-image: linear-gradient(transparent 12%, black 42%);
+  }
+}
+
+@media (min-width: 64rem) {
+  .quarto {
+    background-image: var(--cena-quarto);
+  }
+}
+
+/* Onde ele pisa no saguão. O piso tem uns 12% da imagem (2986x1280), que
+   preenche a tela; um pouco menos deixa os pés dentro dele. */
 .inicio {
-  --piso: max(11svh, 5.2vw);
+  --piso: max(8.5svh, 4vw);
 }
 
 /* Em pé, a imagem cresce até o teto sair por cima, senão ele passa atrás do

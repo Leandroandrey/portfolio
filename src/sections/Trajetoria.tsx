@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap, useGSAP, semMovimento } from '../lib/gsap'
-import { useIrPara } from '../lib/cenas'
+import { etapaInicial, parou, useIrPara } from '../lib/cenas'
 import { useT } from '../i18n/useT'
 import Tela from '../components/Tela'
 import MaquinaMini from '../components/MaquinaMini'
 import Corpo, { type PoseCorpo } from '../components/Corpo'
-import fabrica from '../img/cenarios/fabrica.png'
-import suporte from '../img/cenarios/suporte.png'
-import oficina from '../img/cenarios/oficina.png'
-import escritorio from '../img/cenarios/escritorio.png'
-import terraco from '../img/cenarios/terraco.png'
+import fabrica from '../img/cenarios/fabrica.webp'
+import suporte from '../img/cenarios/suporte.webp'
+import oficina from '../img/cenarios/oficina.webp'
+import escritorio from '../img/cenarios/escritorio.webp'
+import terraco from '../img/cenarios/terraco.webp'
 
 const CENARIOS = [fabrica, suporte, oficina, escritorio, terraco]
 const POSES: PoseCorpo[] = ['ferramenta', 'parado', 'comemora', 'notebook', 'bracos']
@@ -22,7 +22,9 @@ const POSES: PoseCorpo[] = ['ferramenta', 'parado', 'comemora', 'notebook', 'bra
 export default function Trajetoria() {
   const root = useRef<HTMLDivElement>(null)
   const mundo = useRef<HTMLDivElement>(null)
-  const [fase, setFase] = useState(0)
+  const [fase, setFase] = useState(() => etapaInicial('trajetoria'))
+  // Só o valor de partida da câmera: daí em diante quem mexe é o GSAP.
+  const [passo] = useState(fase)
   const [andando, setAndando] = useState(false)
   const [paraTras, setParaTras] = useState(false)
   const irPara = useIrPara()
@@ -53,6 +55,10 @@ export default function Trajetoria() {
     const el = mundo.current
     return () => gsap.killTweensOf(el)
   }, [])
+
+  useEffect(() => {
+    parou.trajetoria = fase
+  }, [fase])
 
   const andarAte = (nova: number) => {
     if (nova === fase) return
@@ -88,7 +94,7 @@ export default function Trajetoria() {
           ref={mundo}
           aria-hidden="true"
           className="mundo absolute inset-y-0 left-0 flex -z-10"
-          style={{ '--passo': 0 } as React.CSSProperties}
+          style={{ '--passo': passo } as React.CSSProperties}
         >
           {CENARIOS.map((c) => (
             <div key={c} className="mundo-cena shrink-0" style={{ backgroundImage: `url(${c})` }} />

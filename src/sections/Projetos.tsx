@@ -1,14 +1,14 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap, useGSAP, semMovimento } from '../lib/gsap'
-import { useIrPara } from '../lib/cenas'
+import { etapaInicial, parou, useIrPara } from '../lib/cenas'
 import Tela from '../components/Tela'
 import Cartucho from '../components/Cartucho'
 import TechIcon from '../components/TechIcon'
 import { PROJECTS, type ProjectId } from '../data/projects'
 import { useT } from '../i18n/useT'
 
-const CAPAS = import.meta.glob<string>('../img/capas/*.png', { eager: true, import: 'default' })
-const capaDe = (id: ProjectId) => CAPAS[`../img/capas/${id}.png`]
+const CAPAS = import.meta.glob<string>('../img/capas/*.webp', { eager: true, import: 'default' })
+const capaDe = (id: ProjectId) => CAPAS[`../img/capas/${id}.webp`]
 
 /**
  * Cada projeto é um cartucho. Os do trabalho não podem ter print da tela, e a
@@ -16,7 +16,7 @@ const capaDe = (id: ProjectId) => CAPAS[`../img/capas/${id}.png`]
  */
 export default function Projetos() {
   const root = useRef<HTMLDivElement>(null)
-  const [atual, setAtual] = useState(0)
+  const [atual, setAtual] = useState(() => etapaInicial('projetos'))
   const irPara = useIrPara()
   const { t } = useT()
   const projeto = PROJECTS[atual]
@@ -30,6 +30,10 @@ export default function Projetos() {
     },
     { scope: root, dependencies: [atual], revertOnUpdate: true },
   )
+
+  useEffect(() => {
+    parou.projetos = atual
+  }, [atual])
 
   const seta =
     'grid place-items-center w-12 h-12 rounded-lg border-[3px] border-paper text-2xl leading-none cursor-pointer hover:bg-verde hover:text-ink disabled:opacity-30 disabled:pointer-events-none'
